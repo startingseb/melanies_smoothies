@@ -1,6 +1,6 @@
 # Import python packages
 import streamlit as st
-import os
+#import os
 from snowflake.snowpark.functions import col
 
 
@@ -13,8 +13,9 @@ st.write(
 
 
 # Create a database connection to Snowflake
-conn = st.connection("snowflake", ttl=os.getenv("SNOWFLAKE_CONNECTION_TTL"))
-session = conn.session()
+#conn = st.connection("snowflake", ttl=os.getenv("SNOWFLAKE_CONNECTION_TTL"))
+cnx = st.connection("snowflake")
+session = cnx.session()
 
 name_on_order = st.text_input("Name on Smoothie:")
 st.write("the name will be ", name_on_order)
